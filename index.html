@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Modals of Deduction</title>
+    <!-- Tailwind CSS for Modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        academic: {
+                            900: '#0B1121', // Deep futuristic background
+                            800: '#151E32', // Panel background
+                            700: '#1F2C47', // Input background
+                            accent1: '#06B6D4', // Cyan neon
+                            accent2: '#6366F1', // Indigo neon
+                            text: '#E2E8F0', // Light text
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1121;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B1121; }
+        ::-webkit-scrollbar-thumb { background: #1F2C47; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06B6D4; }
+        
+        /* White Calendar Icon */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .glass-panel {
+            background: rgba(21, 30, 50, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+        }
+        .correct-bg { background-color: rgba(34, 197, 94, 0.2); border-color: #22c55e; }
+        .incorrect-bg { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; }
+        
+        select:disabled {
+            opacity: 1;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-2 bg-academic-800 z-50">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-academic-accent2 to-academic-accent1 transition-all duration-500 ease-in-out" style="width: 0%;"></div>
+    </div>
+
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl relative z-10 flex flex-col justify-center items-center">
+        
+        <!-- SECTION: INTRO -->
+        <section id="sec-0" class="glass-panel p-8 md:p-12 rounded-2xl w-full text-center transition-opacity duration-300">
+            <div class="mb-8">
+                <div class="inline-block p-4 rounded-full bg-academic-700/50 mb-4 border border-academic-accent1/30 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+                    <svg class="w-12 h-12 text-academic-accent1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-academic-accent1 to-academic-accent2 mb-4">
+                    Mr. Rocha’s English Class
+                </h1>
+                <h2 class="text-2xl font-heading text-gray-300">Modals of Deduction</h2>
+            </div>
+
+            <div class="max-w-md mx-auto space-y-6 text-left">
+                <div>
+                    <label for="studentName" class="block text-sm font-medium text-gray-400 mb-2">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name" class="w-full px-4 py-3 rounded-lg bg-academic-700 border border-gray-600 text-white focus:outline-none focus:border-academic-accent1 focus:ring-1 focus:ring-academic-accent1 transition-colors">
+                </div>
+                <div>
+                    <label for="currentDate" class="block text-sm font-medium text-gray-400 mb-2">Date</label>
+                    <input type="date" id="currentDate" class="w-full px-4 py-3 rounded-lg bg-academic-700 border border-gray-600 text-white focus:outline-none focus:border-academic-accent1 focus:ring-1 focus:ring-academic-accent1 transition-colors">
+                </div>
+                <button onclick="startActivity()" class="w-full mt-6 bg-gradient-to-r from-academic-accent2 to-academic-accent1 text-white font-bold py-3 px-6 rounded-lg shadow-lg btn-glow transition-all transform hover:scale-[1.02]">
+                    Start Worksheet
+                </button>
+                <p id="intro-error" class="text-red-400 text-sm mt-2 text-center hidden">Please fill in your name and select a date.</p>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITY 1 (Rules) -->
+        <section id="sec-1" class="glass-panel p-8 rounded-2xl w-full hidden">
+            <h2 class="text-3xl font-heading font-bold text-academic-accent1 border-b border-gray-700 pb-4 mb-6">Activity 1: Theory</h2>
+            <div class="space-y-6 text-lg leading-relaxed">
+                <p>We use modals of deduction when we don't know something for a fact, but we are making a logical guess based on the evidence we have. The modal verb we choose depends on how certain (sure) we are about our guess.</p>
+                
+                <h3 class="text-2xl font-heading font-semibold text-academic-accent2 mt-8">Modals of Deduction in the Present</h3>
+                <p>We use these modals to make guesses about a situation that is happening right now. The structure is simple: <strong>Modal + base verb</strong>.</p>
+                
+                <div class="grid gap-6 mt-4">
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-academic-accent1">
+                        <p class="font-bold text-white mb-2"><span class="text-academic-accent1">Must</span> (Almost 100% sure it is true)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use "must" when you have strong evidence and feel very confident that your conclusion is correct.</p>
+                        <p class="italic text-gray-400 text-sm">Example: "Mr. Rocha’s car is in the parking lot, so he <span class="text-white font-semibold">must be</span> in the teachers' lounge."</p>
+                    </div>
+
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-yellow-400">
+                        <p class="font-bold text-white mb-2"><span class="text-yellow-400">Might / May / Could</span> (About 50% sure)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use these modals when something is possible, but you are not completely certain. There is no significant difference in meaning between them in this context.</p>
+                        <p class="italic text-gray-400 text-sm">Example: "I don't see Marco in class today. He <span class="text-white font-semibold">might be</span> in the library, or he <span class="text-white font-semibold">could be</span> sick."</p>
+                    </div>
+
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-red-500">
+                        <p class="font-bold text-white mb-2"><span class="text-red-500">Can't</span> (Almost 100% sure it is NOT true)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use "can't" when you are completely sure that something is impossible. <br><em>Remember: we do not use "mustn't" for deductions!</em></p>
+                        <p class="italic text-gray-400 text-sm">Example: "That <span class="text-white font-semibold">can't be</span> the correct answer for the math problem; the result has to be a positive number."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button onclick="nextSection(1)" class="bg-academic-accent1 hover:bg-cyan-500 text-academic-900 font-bold py-2 px-8 rounded-lg shadow-lg transition-all btn-glow">Next Activity ➔</button>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITY 2 (Present Modals Exercise) -->
+        <section id="sec-2" class="glass-panel p-8 rounded-2xl w-full hidden">
+            <h2 class="text-3xl font-heading font-bold text-academic-accent1 border-b border-gray-700 pb-4 mb-6">Activity 2: Present Deductions</h2>
+            <p class="text-gray-300 mb-6">Select the correct modal of deduction in the present tense based on the context. Consider how sure the speaker is.</p>
+            
+            <div id="act2-container" class="space-y-4 text-gray-200">
+                <!-- JavaScript will populate questions here -->
+            </div>
+
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div id="act2-feedback" class="text-lg font-bold text-academic-accent1 hidden">Score: <span id="act2-score">0</span>/20</div>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button onclick="prevSection(2)" class="w-full md:w-auto bg-academic-700 hover:bg-academic-800 text-white font-semibold py-2 px-6 rounded-lg transition-all">← Back</button>
+                    <button id="btn-check-act2" onclick="checkAnswers(2)" class="w-full md:w-auto bg-academic-accent2 hover:bg-indigo-500 text-white font-bold py-2 px-8 rounded-lg shadow-lg btn-glow transition-all">Check Answers</button>
+                    <button id="btn-next-act2" onclick="nextSection(2)" class="w-full md:w-auto bg-academic-accent1 hover:bg-cyan-500 text-academic-900 font-bold py-2 px-8 rounded-lg shadow-lg transition-all btn-glow">Next ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITY 3 (Rules) -->
+        <section id="sec-3" class="glass-panel p-8 rounded-2xl w-full hidden">
+            <h2 class="text-3xl font-heading font-bold text-academic-accent2 border-b border-gray-700 pb-4 mb-6">Activity 3: Theory (Past)</h2>
+            <div class="space-y-6 text-lg leading-relaxed">
+                <h3 class="text-2xl font-heading font-semibold text-academic-accent1 mt-4">Modals of Deduction in the Past</h3>
+                <p>When we want to make a guess about something that already happened, the meaning remains the same, but the structure changes.</p>
+                <p class="bg-academic-700 inline-block px-4 py-2 rounded font-mono text-cyan-300 border border-gray-600">Structure: Modal + have + past participle</p>
+                
+                <div class="grid gap-6 mt-6">
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-academic-accent1">
+                        <p class="font-bold text-white mb-2"><span class="text-academic-accent1">Must have</span> (Almost 100% sure it happened)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use this when you are confident that a specific event occurred in the past based on your current evidence.</p>
+                        <p class="italic text-gray-400 text-sm">Example: "Everyone passed the English exam. You all <span class="text-white font-semibold">must have studied</span> really hard this semester!"</p>
+                    </div>
+
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-yellow-400">
+                        <p class="font-bold text-white mb-2"><span class="text-yellow-400">Might have / May have / Could have</span> (About 50% sure it happened)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use these when you think it is possible that something happened, but you don't have enough proof to be certain.</p>
+                        <p class="italic text-gray-400 text-sm">Example: "I can't find my Liceo del Valle ID card. I <span class="text-white font-semibold">might have left</span> it in the cafeteria after lunch, but I'm not sure."</p>
+                    </div>
+
+                    <div class="bg-academic-700/50 p-5 rounded-lg border border-l-4 border-l-red-500">
+                        <p class="font-bold text-white mb-2"><span class="text-red-500">Can't have / Couldn't have</span> (Almost 100% sure it did NOT happen)</p>
+                        <p class="text-gray-300 text-sm mb-3">You use this when you are certain that it was impossible for an event to take place in the past.</p>
+                        <p class="italic text-gray-400 text-sm">Example: "You <span class="text-white font-semibold">couldn't have seen</span> Mr. Rocha in the hallway five minutes ago; he is currently giving a presentation in the auditorium."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between">
+                <button onclick="prevSection(3)" class="bg-academic-700 hover:bg-academic-800 text-white font-semibold py-2 px-6 rounded-lg transition-all">← Back</button>
+                <button onclick="nextSection(3)" class="bg-academic-accent1 hover:bg-cyan-500 text-academic-900 font-bold py-2 px-8 rounded-lg shadow-lg transition-all btn-glow">Next Activity ➔</button>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITY 4 (Past Modals Exercise) -->
+        <section id="sec-4" class="glass-panel p-8 rounded-2xl w-full hidden">
+            <h2 class="text-3xl font-heading font-bold text-academic-accent2 border-b border-gray-700 pb-4 mb-6">Activity 4: Past Deductions</h2>
+            <p class="text-gray-300 mb-6">Select the correct modal of deduction in the past tense based on the context.</p>
+            
+            <div id="act4-container" class="space-y-4 text-gray-200">
+                <!-- JavaScript will populate questions here -->
+            </div>
+
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div id="act4-feedback" class="text-lg font-bold text-academic-accent2 hidden">Score: <span id="act4-score">0</span>/20</div>
+                <div class="flex gap-4 w-full md:w-auto">
+                    <button onclick="prevSection(4)" class="w-full md:w-auto bg-academic-700 hover:bg-academic-800 text-white font-semibold py-2 px-6 rounded-lg transition-all">← Back</button>
+                    <button id="btn-check-act4" onclick="checkAnswers(4)" class="w-full md:w-auto bg-academic-accent1 hover:bg-cyan-500 text-academic-900 font-bold py-2 px-8 rounded-lg shadow-lg btn-glow transition-all">Check Answers</button>
+                    <button id="btn-next-act4" onclick="nextSection(4)" class="w-full md:w-auto bg-academic-accent2 hover:bg-indigo-500 text-white font-bold py-2 px-8 rounded-lg shadow-lg transition-all btn-glow">Next ➔</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ACTIVITY 5 (Reflection) -->
+        <section id="sec-5" class="glass-panel p-8 rounded-2xl w-full hidden">
+            <h2 class="text-3xl font-heading font-bold text-white border-b border-gray-700 pb-4 mb-6">Activity 5: Reflection</h2>
+            <p class="text-gray-300 mb-4">Reflect on what you learned in this lesson about Modals of Deduction. Write a short paragraph explaining what you understood. <em class="text-gray-500 text-sm">(This section is not graded but will be included in your PDF report).</em></p>
+            
+            <textarea id="reflection-text" rows="6" class="w-full px-4 py-3 rounded-lg bg-academic-700 border border-gray-600 text-white focus:outline-none focus:border-academic-accent1 focus:ring-1 focus:ring-academic-accent1 transition-colors resize-none mb-6" placeholder="Type your reflection here..."></textarea>
+
+            <div class="flex justify-between items-center">
+                <button onclick="prevSection(5)" class="bg-academic-700 hover:bg-academic-800 text-white font-semibold py-2 px-6 rounded-lg transition-all">← Back</button>
+                <button onclick="submitWorksheet()" class="bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white font-bold py-3 px-10 rounded-lg shadow-[0_0_15px_rgba(52,211,153,0.5)] transition-all transform hover:scale-[1.02]">Submit Worksheet</button>
+            </div>
+        </section>
+
+        <!-- SECTION: RESULTS -->
+        <section id="sec-6" class="glass-panel p-8 rounded-2xl w-full hidden text-center">
+            <h2 class="text-4xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-academic-accent1 to-academic-accent2 mb-2">Worksheet Complete!</h2>
+            <p class="text-xl text-gray-300 mb-8" id="result-name-display"></p>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-8">
+                <div class="bg-academic-700/40 p-6 rounded-xl border border-gray-600">
+                    <h3 class="text-2xl font-bold mb-4">Overall Score: <span id="total-percent" class="text-academic-accent1">0%</span></h3>
+                    <p id="recommendation-text" class="text-gray-300 text-left"></p>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-academic-800 p-6 rounded-xl border border-academic-accent2 mb-8 text-left">
+                <p class="font-bold text-academic-accent1 mb-2 text-lg">Instructions for Credit:</p>
+                <p class="text-gray-300 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+                    <span>Send the generated PDF results by WhatsApp to Mr. Rocha to get credit: <strong>33-3497-1997</strong></span>
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center mt-6">
+                <button onclick="generatePDF()" id="btn-generate-pdf" class="w-full md:w-auto bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-xl shadow-[0_0_20px_rgba(59,130,246,0.6)] transition-all transform hover:scale-[1.05] text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Download PDF Report
+                </button>
+                <button onclick="restartActivities()" class="w-full md:w-auto bg-academic-700 hover:bg-academic-800 border border-academic-accent1 text-white font-bold py-4 px-8 rounded-xl transition-all text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Restart Activities
+                </button>
+                <button onclick="closeApp()" class="w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-xl shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all text-lg flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    Close Application
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data & State
+        const totalSections = 6;
+        let currentSection = 0;
+        let userData = { name: '', date: '', reflection: '' };
+        let scores = { act2: 0, act4: 0 };
+        let act2Checked = false;
+        let act4Checked = false;
+        let chartInstance = null;
+
+        // Content
+        const act2Questions = [
+            { id: 1, text: "He has a personalized racket and custom shoes. He ______ be a professional padel player.", answer: "must", explanation: "Strong evidence (personalized gear) indicates almost 100% certainty." },
+            { id: 2, text: "I don't see his golf clubs in the garage. They ______ be in the trunk of his car.", answer: "might / may / could", explanation: "It's a 50% possibility. We don't have enough evidence to be sure." },
+            { id: 3, text: "That guy ______ be our new soccer coach; he doesn't even know the offside rule!", answer: "can't", explanation: "It's impossible. A real coach would definitely know the rules." },
+            { id: 4, text: "He is 6'5\" and wearing a Lakers jersey. He ______ love basketball.", answer: "must", explanation: "His height and attire provide strong evidence he likes the sport." },
+            { id: 5, text: "He has been playing the same boss level for three hours. The video game ______ be incredibly difficult.", answer: "must", explanation: "Three hours on one level is strong proof of difficulty." },
+            { id: 6, text: "There are five empty pizza boxes on the table. Those guys ______ be very hungry!", answer: "must", explanation: "The empty boxes are strong evidence of their hunger." },
+            { id: 7, text: "He is wearing a crucifix and going to Mass on a Tuesday. He ______ be a devout Catholic.", answer: "must", explanation: "Going to Mass on a weekday implies strong devotion." },
+            { id: 8, text: "He just ran 10 kilometers in the heat. He ______ have any energy left.", answer: "can't", explanation: "It is impossible to have energy after that exhaustion." },
+            { id: 9, text: "He always tells the truth, even when it's hard. He ______ be a person of great virtue.", answer: "must", explanation: "Always telling the truth is a strong indicator of virtue." },
+            { id: 10, text: "Where is Diego? He ______ be at the gym, but I haven't checked.", answer: "might / may / could", explanation: "Without checking, it remains a 50% possibility." },
+            { id: 11, text: "The court is completely wet from the rain. They ______ play padel right now.", answer: "can't", explanation: "It's impossible to play safely on a wet court." },
+            { id: 12, text: "Look at the cloudy sky. The soccer match ______ get canceled later.", answer: "might / may / could", explanation: "Clouds mean it's possible, but not 100% certain it will rain." },
+            { id: 13, text: "We are losing by 50 points with 1 minute left. We ______ win this basketball game.", answer: "can't", explanation: "Mathematically impossible to score that much in one minute." },
+            { id: 14, text: "His gaming headset is completely broken. He ______ hear his online teammates.", answer: "can't", explanation: "A broken headset makes hearing impossible." },
+            { id: 15, text: "I don't know what's in this torta, but it ______ have jalapeños because it's very spicy.", answer: "must", explanation: "The spiciness is strong present evidence of peppers." },
+            { id: 16, text: "The priest is wearing purple vestments. It ______ be the season of Lent or Advent.", answer: "must", explanation: "Purple is the mandatory liturgical color for those seasons." },
+            { id: 17, text: "He hasn't worked out in a year. Lifting that 200lb weight ______ be easy for him.", answer: "can't", explanation: "Without practice, lifting heavy weight is practically impossible." },
+            { id: 18, text: "He donated all his savings to the orphanage. He ______ be incredibly generous.", answer: "must", explanation: "Donating all savings is strong evidence of generosity." },
+            { id: 19, text: "He is yawning constantly in class. He ______ be getting enough sleep.", answer: "can't", explanation: "Yawning is strong evidence that getting sleep is NOT happening." },
+            { id: 20, text: "Is that Mr. Rocha playing golf? It ______ be him, he has a similar swing.", answer: "might / may / could", explanation: "A similar swing makes it a possibility, but not a certainty." }
+        ];
+
+        const act4Questions = [
+            { id: 1, text: "His padel racket is broken in two. He ______ hit the wall very hard.", answer: "must have", explanation: "The broken racket is strong evidence of a hard impact in the past." },
+            { id: 2, text: "He is a pro golfer. He ______ hit the ball into the lake on purpose!", answer: "can't have / couldn't have", explanation: "It's impossible a pro would do that intentionally." },
+            { id: 3, text: "We won the soccer championship! The team ______ played brilliantly.", answer: "must have", explanation: "Winning the championship is strong proof of playing well." },
+            { id: 4, text: "He missed 15 free throws. He ______ focused during practice.", answer: "can't have / couldn't have", explanation: "Missing that many means past focus was impossible." },
+            { id: 5, text: "He finished the 100-hour RPG in three days. He ______ slept at all!", answer: "can't have / couldn't have", explanation: "Math shows it's impossible to sleep and play that much." },
+            { id: 6, text: "The whole batch of tacos disappeared in 5 minutes. They ______ been delicious.", answer: "must have", explanation: "Eating them so fast is strong proof they were good." },
+            { id: 7, text: "He knew all the answers in catechism class today. He ______ studied the Bible yesterday.", answer: "must have", explanation: "Knowing answers implies strong evidence of past studying." },
+            { id: 8, text: "His muscles are incredibly sore today. He ______ lifted too much weight at the gym.", answer: "must have", explanation: "Soreness today is evidence of over-lifting yesterday." },
+            { id: 9, text: "He returned the lost wallet with all the cash inside. He ______ been tempted to keep it, but his integrity won.", answer: "might / may / could have", explanation: "Temptation is a possibility, but we aren't 100% sure of his internal thoughts." },
+            { id: 10, text: "They lost the padel match 6-0, 6-0. They ______ played well at all.", answer: "can't have / couldn't have", explanation: "A perfect loss means playing well was impossible." },
+            { id: 11, text: "I see his car in the parking lot. He ______ left the golf club yet.", answer: "can't have / couldn't have", explanation: "The car being there makes his departure impossible." },
+            { id: 12, text: "The referee gave a straight red card. The foul ______ been very dangerous.", answer: "must have", explanation: "A straight red is strong evidence the past foul was severe." },
+            { id: 13, text: "He scored a buzzer-beater from half-court. He ______ practiced that shot, or maybe it was just luck!", answer: "might / may / could have", explanation: "It's a possibility, as luck could also be the reason." },
+            { id: 14, text: "His game crashed right before the save point. He ______ been furious.", answer: "must have", explanation: "It's almost 100% certain anyone would be mad in that past situation." },
+            { id: 15, text: "The seafood ______ been bad, because he got sick immediately after eating it.", answer: "must have", explanation: "Getting sick is strong evidence the food was spoiled." },
+            { id: 16, text: "He volunteered at the shelter all weekend. He ______ felt a strong call to help others.", answer: "must have", explanation: "Volunteering all weekend implies strong internal motivation." },
+            { id: 17, text: "He broke his personal record in the 100m dash. He ______ run incredibly fast.", answer: "must have", explanation: "A broken record is proof of high past speed." },
+            { id: 18, text: "He lied to his parents about his grades. Knowing his values, he ______ felt good about doing that.", answer: "can't have / couldn't have", explanation: "Based on his known values, feeling good about a lie is impossible." },
+            { id: 19, text: "His phone is completely shattered. He ______ dropped it on the concrete.", answer: "must have", explanation: "Shattered glass is strong evidence of a harsh drop." },
+            { id: 20, text: "He didn't know about the surprise pop quiz. He ______ read the teacher's email.", answer: "can't have / couldn't have", explanation: "Not knowing means reading the email was impossible." }
+        ];
+
+        const presentOptions = [
+            { val: "", text: "Select modal..." },
+            { val: "must", text: "must" },
+            { val: "might / may / could", text: "might / may / could" },
+            { val: "can't", text: "can't" }
+        ];
+
+        const pastOptions = [
+            { val: "", text: "Select modal..." },
+            { val: "must have", text: "must have" },
+            { val: "might / may / could have", text: "might / may / could have" },
+            { val: "can't have / couldn't have", text: "can't have / couldn't have" }
+        ];
+
+        // Initialize Page
+        window.onload = () => {
+            renderQuestions("act2-container", act2Questions, presentOptions, "act2-select-");
+            renderQuestions("act4-container", act4Questions, pastOptions, "act4-select-");
+            
+            // Set max date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('currentDate').setAttribute('max', today);
+        };
+
+        function renderQuestions(containerId, questionsArray, optionsArray, idPrefix) {
+            const container = document.getElementById(containerId);
+            let html = "";
+            questionsArray.forEach((q, index) => {
+                const parts = q.text.split("______");
+                let optionsHtml = optionsArray.map(opt => `<option value="${opt.val}">${opt.text}</option>`).join("");
+                
+                html += `
+                <div class="p-4 bg-academic-800 rounded-lg border border-gray-700 mb-2 flex flex-col md:flex-row md:items-center gap-3 transition-colors" id="${idPrefix}div-${index}">
+                    <span class="font-bold text-gray-400 w-6">${index + 1}.</span>
+                    <p class="flex-grow leading-loose">
+                        ${parts[0]} 
+                        <select id="${idPrefix}${index}" class="mx-2 px-2 py-1 bg-academic-700 border border-gray-500 rounded text-white focus:outline-none focus:border-academic-accent1 appearance-none cursor-pointer">
+                            ${optionsHtml}
+                        </select> 
+                        ${parts[1]}
+                    </p>
+                    <span id="${idPrefix}icon-${index}" class="ml-auto font-bold text-xl w-6 text-center"></span>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // Navigation Logic
+        function startActivity() {
+            const name = document.getElementById('studentName').value.trim();
+            const date = document.getElementById('currentDate').value;
+            if(!name || !date) {
+                document.getElementById('intro-error').classList.remove('hidden');
+                return;
+            }
+            userData.name = name;
+            userData.date = date;
+            document.getElementById('intro-error').classList.add('hidden');
+            goToSection(1);
+        }
+
+        function nextSection(current) {
+            goToSection(current + 1);
+        }
+
+        function prevSection(current) {
+            goToSection(current - 1);
+        }
+
+        function goToSection(index) {
+            // Hide all
+            for(let i=0; i<=totalSections; i++) {
+                const sec = document.getElementById(`sec-${i}`);
+                if(sec) sec.classList.add('hidden');
+            }
+            // Show target
+            document.getElementById(`sec-${index}`).classList.remove('hidden');
+            currentSection = index;
+            // Update Progress bar
+            const percent = (index / totalSections) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            
+            // Scroll to top safely
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Checking Logic
+        function checkAnswers(activityNum) {
+            let questions = activityNum === 2 ? act2Questions : act4Questions;
+            let idPrefix = activityNum === 2 ? "act2-select-" : "act4-select-";
+            let correctCount = 0;
+
+            // Optional: Ensure all answered
+            let allAnswered = true;
+            for(let i=0; i<questions.length; i++) {
+                if(!document.getElementById(`${idPrefix}${i}`).value) allAnswered = false;
+            }
+            if(!allAnswered) {
+                if(!confirm("You haven't answered all questions. Are you sure you want to check? You won't be able to change them.")) {
+                    return;
+                }
+            }
+
+            questions.forEach((q, index) => {
+                const selectEl = document.getElementById(`${idPrefix}${index}`);
+                const divEl = document.getElementById(`${idPrefix}div-${index}`);
+                const iconEl = document.getElementById(`${idPrefix}icon-${index}`);
+                const userVal = selectEl.value;
+
+                selectEl.disabled = true; // Lock answer
+
+                if (userVal === q.answer) {
+                    correctCount++;
+                    divEl.classList.add('correct-bg');
+                    iconEl.innerHTML = "✔";
+                    iconEl.classList.add('text-green-500');
+                } else {
+                    divEl.classList.add('incorrect-bg');
+                    iconEl.innerHTML = "✘";
+                    iconEl.classList.add('text-red-500');
+                    // Show correct answer inline
+                    const correctSpan = document.createElement('span');
+                    correctSpan.className = "text-sm text-red-300 ml-2 block mt-1";
+                    correctSpan.innerText = `Correct: ${q.answer}`;
+                    divEl.appendChild(correctSpan);
+                }
+            });
+
+            // Update state & UI
+            if (activityNum === 2) {
+                scores.act2 = correctCount;
+                act2Checked = true;
+                document.getElementById('act2-score').innerText = correctCount;
+                document.getElementById('act2-feedback').classList.remove('hidden');
+                document.getElementById('btn-check-act2').classList.add('hidden');
+                document.getElementById('btn-next-act2').classList.remove('hidden');
+            } else {
+                scores.act4 = correctCount;
+                act4Checked = true;
+                document.getElementById('act4-score').innerText = correctCount;
+                document.getElementById('act4-feedback').classList.remove('hidden');
+                document.getElementById('btn-check-act4').classList.add('hidden');
+                document.getElementById('btn-next-act4').classList.remove('hidden');
+            }
+        }
+
+        // Submit & Results
+        function submitWorksheet() {
+            userData.reflection = document.getElementById('reflection-text').value.trim();
+            
+            // Auto-grade in case they skipped 'Check Answers'
+            scores.act2 = 0;
+            act2Questions.forEach((q, i) => {
+                if (document.getElementById(`act2-select-${i}`).value === q.answer) scores.act2++;
+            });
+            scores.act4 = 0;
+            act4Questions.forEach((q, i) => {
+                if (document.getElementById(`act4-select-${i}`).value === q.answer) scores.act4++;
+            });
+
+            // Calculate totals
+            const totalScore = scores.act2 + scores.act4;
+            const totalPercent = Math.round((totalScore / 40) * 100);
+            
+            document.getElementById('result-name-display').innerText = `Excellent effort, ${userData.name}!`;
+            document.getElementById('total-percent').innerText = `${totalPercent}%`;
+
+            // Feedback logic
+            let recText = "";
+            if(totalPercent >= 90) recText = "Outstanding work! You have a solid grasp of modals of deduction in both present and past forms. Your logical reasoning is at a strong B2 level.";
+            else if(totalPercent >= 70) recText = "Good job! You understand the core concepts. Review the specific questions you missed to solidify your confidence between 'might have' vs 'must have'.";
+            else recText = "Keep practicing! Modals of deduction can be tricky. Remember to look for the 'evidence' in the context sentence to decide how sure you are. Review the explanations in the PDF report carefully.";
+            document.getElementById('recommendation-text').innerText = recText;
+
+            goToSection(6);
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            if(chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Act 2: Present Modals', 'Act 4: Past Modals'],
+                    datasets: [{
+                        label: 'Correct Answers',
+                        data: [scores.act2, scores.act4],
+                        backgroundColor: ['#06B6D4', '#6366F1'],
+                        borderColor: ['#0891b2', '#4f46e5'],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    animation: false, // Important for PDF generation
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 20,
+                            ticks: { stepSize: 5 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // PDF Generation String Builder
+        function generatePDF() {
+            const btn = document.getElementById('btn-generate-pdf');
+            btn.innerHTML = "Generating Official Report...";
+            btn.disabled = true;
+
+            const chartDataURL = document.getElementById('resultsChart').toDataURL('image/png');
+            const totalPercent = Math.round(((scores.act2 + scores.act4) / 40) * 100);
+            const scoreColor = totalPercent >= 70 ? '#059669' : '#dc2626';
+
+            // Build pure HTML string for the PDF engine. Inline CSS ensures it renders perfectly.
+            let pdfHtml = `
+                <div style="font-family: Helvetica, Arial, sans-serif; padding: 30px; color: #111827; background: #ffffff; width: 100%; box-sizing: border-box;">
+                    
+                    <!-- Header Badge -->
+                    <div style="background-color: #eff6ff; border: 2px solid #3b82f6; padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
+                        <p style="color: #1d4ed8; font-weight: bold; font-size: 14px; margin: 0;">
+                            Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997
+                        </p>
+                    </div>
+
+                    <h1 style="color: #1e3a8a; font-size: 26px; margin: 0 0 5px 0;">Mr. Rocha’s English Class</h1>
+                    <h2 style="color: #4b5563; font-size: 18px; margin: 0 0 20px 0; font-weight: normal;">Modals of Deduction - Official Results</h2>
+
+                    <!-- Information Table -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 14px;">
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #d1d5db; background: #f3f4f6; width: 20%;"><strong>Student Name:</strong></td>
+                            <td style="padding: 10px; border: 1px solid #d1d5db; width: 30%;">${userData.name}</td>
+                            <td style="padding: 10px; border: 1px solid #d1d5db; background: #f3f4f6; width: 20%;"><strong>Date:</strong></td>
+                            <td style="padding: 10px; border: 1px solid #d1d5db; width: 30%;">${userData.date}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #d1d5db; background: #f3f4f6;"><strong>Overall Score:</strong></td>
+                            <td colspan="3" style="padding: 10px; border: 1px solid #d1d5db; font-weight: bold; font-size: 16px; color: ${scoreColor};">
+                                ${totalPercent}% (${scores.act2 + scores.act4}/40)
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Chart -->
+                    <h3 style="color: #1f2937; font-size: 16px; margin-bottom: 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px;">Performance Graph</h3>
+                    <div style="text-align: center; margin-bottom: 40px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;">
+                        <img src="${chartDataURL}" style="max-height: 250px; width: auto; margin: 0 auto; display: block;" />
+                    </div>
+
+                    <!-- Breakdown Act 2 -->
+                    <div style="page-break-before: always;"></div>
+                    <h3 style="color: #2563eb; font-size: 18px; border-bottom: 2px solid #bfdbfe; padding-bottom: 5px; margin-bottom: 15px;">Activity 2 Breakdown: Present Deductions (Score: ${scores.act2}/20)</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; margin-bottom: 30px;">
+                        <thead>
+                            <tr style="background-color: #f3f4f6;">
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 5%;">#</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 45%;">Question Context</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 15%;">Your Answer</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 35%;">Status & Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            // Act 2 Rows
+            act2Questions.forEach((q, i) => {
+                const userAns = document.getElementById(`act2-select-${i}`).value || 'Left Blank';
+                const isCorrect = userAns === q.answer;
+                const rowBg = isCorrect ? '#ecfdf5' : '#fef2f2'; // light green or light red
+                const statusHtml = isCorrect 
+                    ? `<span style="color:#059669; font-weight:bold;">Correct</span>` 
+                    : `<span style="color:#dc2626; font-weight:bold;">Incorrect</span><br><span style="color:#4b5563;">Correct Answer: <b>${q.answer}</b></span>`;
+
+                pdfHtml += `
+                    <tr style="background-color: ${rowBg};">
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">${i+1}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">${q.text.replace("______", "_____")}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top; font-weight: bold;">${userAns}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">
+                            ${statusHtml}
+                            <div style="margin-top: 5px; font-style: italic; color: #6b7280; font-size: 11px;">Explanation: ${q.explanation}</div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            pdfHtml += `
+                        </tbody>
+                    </table>
+
+                    <!-- Breakdown Act 4 -->
+                    <div style="page-break-before: always;"></div>
+                    <h3 style="color: #4f46e5; font-size: 18px; border-bottom: 2px solid #c7d2fe; padding-bottom: 5px; margin-bottom: 15px;">Activity 4 Breakdown: Past Deductions (Score: ${scores.act4}/20)</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; margin-bottom: 30px;">
+                        <thead>
+                            <tr style="background-color: #f3f4f6;">
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 5%;">#</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 45%;">Question Context</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 15%;">Your Answer</th>
+                                <th style="padding: 8px; border: 1px solid #d1d5db; width: 35%;">Status & Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            // Act 4 Rows
+            act4Questions.forEach((q, i) => {
+                const userAns = document.getElementById(`act4-select-${i}`).value || 'Left Blank';
+                const isCorrect = userAns === q.answer;
+                const rowBg = isCorrect ? '#ecfdf5' : '#fef2f2'; 
+                const statusHtml = isCorrect 
+                    ? `<span style="color:#059669; font-weight:bold;">Correct</span>` 
+                    : `<span style="color:#dc2626; font-weight:bold;">Incorrect</span><br><span style="color:#4b5563;">Correct Answer: <b>${q.answer}</b></span>`;
+
+                pdfHtml += `
+                    <tr style="background-color: ${rowBg}; page-break-inside: avoid;">
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">${i+1}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">${q.text.replace("______", "_____")}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top; font-weight: bold;">${userAns}</td>
+                        <td style="padding: 8px; border: 1px solid #d1d5db; vertical-align: top;">
+                            ${statusHtml}
+                            <div style="margin-top: 5px; font-style: italic; color: #6b7280; font-size: 11px;">Explanation: ${q.explanation}</div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Reflection
+            pdfHtml += `
+                        </tbody>
+                    </table>
+                    
+                    <div style="page-break-inside: avoid;">
+                        <h3 style="color: #047857; font-size: 18px; border-bottom: 2px solid #a7f3d0; padding-bottom: 5px; margin-top: 20px;">Activity 5: Student Reflection</h3>
+                        <div style="padding: 15px; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; min-height: 80px; white-space: pre-wrap; color: #374151;">${userData.reflection || '<em>No reflection provided.</em>'}</div>
+                    </div>
+                </div>
+            `;
+
+            // PDF Options
+            const opt = {
+                margin:       [10, 10, 10, 10], // top, left, bottom, right
+                filename:     `Modals_Worksheet_${userData.name.replace(/\s+/g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Using the string format guarantees the PDF parser isn't confused by hidden DOM nodes.
+            html2pdf().set(opt).from(pdfHtml).save().then(() => {
+                btn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Download PDF Report`;
+                btn.disabled = false;
+            }).catch(err => {
+                console.error("PDF Generation Error", err);
+                alert("There was an error generating the PDF. Please try again.");
+                btn.innerHTML = "Try Again";
+                btn.disabled = false;
+            });
+        }
+
+        // Restart & Close Functions
+        function restartActivities() {
+            if(confirm("Are you sure you want to restart? Your current answers will be lost.")) {
+                scores = { act2: 0, act4: 0 };
+                act2Checked = false;
+                act4Checked = false;
+                
+                renderQuestions("act2-container", act2Questions, presentOptions, "act2-select-");
+                renderQuestions("act4-container", act4Questions, pastOptions, "act4-select-");
+                
+                document.getElementById('btn-check-act2').classList.remove('hidden');
+                document.getElementById('act2-feedback').classList.add('hidden');
+                
+                document.getElementById('btn-check-act4').classList.remove('hidden');
+                document.getElementById('act4-feedback').classList.add('hidden');
+                
+                document.getElementById('reflection-text').value = '';
+                
+                goToSection(0);
+            }
+        }
+
+        function closeApp() {
+            if (confirm("Are you sure you want to exit the application?")) {
+                document.body.innerHTML = `
+                    <div class="flex justify-center items-center h-screen w-full bg-academic-900 text-center">
+                        <div class="glass-panel p-12 rounded-2xl border border-academic-accent1">
+                            <h2 class="text-3xl font-heading font-bold text-academic-accent1 mb-4">Application Closed</h2>
+                            <p class="text-gray-300 text-lg">Thank you for participating, ${userData.name || 'student'}!</p>
+                            <p class="text-gray-500 mt-6">You may now close this browser tab or window.</p>
+                        </div>
+                    </div>`;
+                setTimeout(() => { window.close(); }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
